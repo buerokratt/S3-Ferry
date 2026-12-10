@@ -268,3 +268,37 @@ Environment variables and their meaning is defined below.
 Each keyed S3 config also owns its local filesystem root via `S3_<KEY>_FS_DATA_DIRECTORY_PATH`. For example, `S3_DEFAULT_REGION` and `S3_DEFAULT_FS_DATA_DIRECTORY_PATH` configure the `default` S3 entry, and `S3_TEST_REGION` and `S3_TEST_FS_DATA_DIRECTORY_PATH` configure the `test` entry.
 
 - **Highlight:** the `default` config works like the previous single-S3 setup. If you only need one S3 configuration, use the `S3_DEFAULT_*` variables.
+
+---
+
+### GitHub Actions
+
+This repository uses `gh actions-lock` to pin workflow actions and their
+transitive dependencies in `.github/workflows/actions.lock`. Authenticate the
+GitHub CLI with GitHub.com before updating the lockfile:
+
+```bash
+gh auth login --hostname github.com
+gh actions-lock
+```
+
+Run `gh actions-lock` after changing a workflow's `uses:` reference or an
+action manifest's dependencies, then review the workflow and lockfile diffs.
+Run `gh actions-lock --verify` to check the lockfile against the workflows and
+the upstream action refs. The `verify-lockfile` workflow runs this check on
+pull requests and on pushes to `main` when workflow or action-manifest files
+change.
+
+This repository currently has no local composite actions. If one is added,
+`uses: ./path/to/action` resolves from the runner's checked-out workspace and
+requires a checkout step first. `uses: $/path/to/action` resolves to the same
+repository at the commit running the workflow, independently of the workspace
+checkout. To migrate local action references from `./` to `$/`, run:
+
+```bash
+gh actions-lock --migrate-local-actions
+```
+
+The `$/` syntax is supported on GitHub.com and GitHub Enterprise Cloud, but not
+GitHub Enterprise Server.
+
