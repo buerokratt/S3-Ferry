@@ -54,7 +54,7 @@ services:
   # Tests are configured in a way that they create the containers themselves
   # But this is useful as an example that can be used in other repos
   azurite-init:
-    image: node:24-alpine
+    image: node:26.15.0-alpine
     depends_on:
       - azurite
     volumes:
