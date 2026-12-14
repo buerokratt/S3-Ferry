@@ -301,4 +301,3 @@ gh actions-lock --migrate-local-actions
 
 The `$/` syntax is supported on GitHub.com and GitHub Enterprise Cloud, but not
 GitHub Enterprise Server.
-
