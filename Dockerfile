@@ -1,5 +1,5 @@
 # Base
-FROM --platform=linux/amd64 node:24.11.0-alpine AS base
+FROM --platform=linux/amd64 node:26.15.0-alpine AS base
 RUN mkdir /api && chown node:node /api
 WORKDIR /api
 USER node
@@ -13,7 +13,7 @@ RUN npm ci --omit=dev --ignore-scripts
 FROM base AS build
 COPY package*.json tsconfig*.json nest-cli.json ./
 RUN npm ci
-COPY src ./src
+COPY --chown=node:node src ./src
 RUN npm run build
 
 # Run
